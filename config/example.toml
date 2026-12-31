@@ -1,0 +1,65 @@
+# Copy to an ignored local configuration, or let `links setup` create it.
+provider = "codex-subscription"
+policy_version = "2"
+
+# Exact HTTPS hosts that a cross-host redirect may land on, chosen by the owner.
+# This permits navigation only; DNS/URL checks and content screening still apply.
+# No wildcard or implicit subdomain permission. Empty means every cross-host
+# redirect needs an explicit `links allow-redirect` decision.
+redirect_allowed_hosts = []
+# redirect_allowed_hosts = ["github.com", "www.youtube.com"]
+
+# Reference scope: defaults are exact social/aggregator hosts with post routes.
+# Optional subset of defaults; an empty list disables non-Mastodon references.
+# reference_hosts = ["x.com", "www.linkedin.com", "www.reddit.com", "bsky.app"]
+# Mastodon requires exact instance hosts. Allowlisting does not add adapter support.
+# mastodon_hosts = ["mastodon.social"]
+
+# Set an owner-private directory outside this repository.
+# state_dir = "/path/to/private-state"
+
+[security]
+# Runtime manifest is created by links setup, with hashes of installed files.
+# runtime_manifest = "/path/to/private-state/runtime-ID.json"
+production = true
+timeout_seconds = 90
+memory_bytes = 1073741824
+
+[browser]
+mode = "personal-bridge"
+session = "link-processing"
+normal_site_traffic_accepted = true
+allow_authenticated = true
+# endpoint = "ws://127.0.0.1:9222/devtools/browser/ID"
+
+[limits]
+max_roots = 1000
+max_references_per_root = 64
+# Attachment download attempts after content/interest classification. Overflow
+# keeps the complete page with explicit media gaps; pointers download no assets.
+max_media_per_document = 32
+part_bytes = 250000
+max_inference_requests = 20000
+max_inference_input_tokens = 20000000
+
+[review]
+# Mixed explanatory pages need owner intent unless configured as content.
+mixed_page_route = "pending"
+# Explicit owner-approved policy: whole review for small documents, full-coverage
+# source and output fragments for large ones. Interest lists/graphs remain whole.
+large_document_mode = "fragments-v1"
+# Ordinary screening covers every block with adjacent overlap, followed by
+# independent whole-source review. Model capacity includes schema and overlap.
+screen_chunk_bytes = 64000
+fragment_input_tokens = 32000
+provider_timeout_seconds = 90 # Per model request; bounded to 1–600 seconds.
+max_fragments = 1024
+
+# economical/capable/frontier are resolved from the current catalog by default.
+# To override, use the exact currently supported ID. Reevaluate after changes.
+# [roles.economical]
+# model = "CURRENT_SUPPORTED_ID"
+# reasoning_effort = "low"
+# context_tokens = 1000000 # only when this model/account supports it
+# max_output_tokens = 12000
+# tokenizer_encoding = "o200k_base"

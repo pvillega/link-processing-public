@@ -1,0 +1,11 @@
+{
+  "name": "link-processing-offline-workers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.21.0" },
+  "dependencies": {
+    "defuddle": "0.19.5",
+    "linkedom": "0.18.13"
+  }
+}

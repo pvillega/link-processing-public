@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "link-processing"
+version = "0.1.0"
+description = "Constrained link ingestion with untrusted Markdown archives"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "idna>=3.10",
+    "markdown-it-py>=4,<5",
+    "pycurl>=7.45",
+    "pypdf>=6.20.1",
+    "PyYAML>=6.0.2",
+    "tiktoken>=0.12,<1",
+]
+
+[project.scripts]
+links = "link_processing.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/link_processing"]

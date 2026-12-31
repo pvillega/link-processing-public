@@ -1,0 +1,48 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+.aws/
+
+# Browser profiles and authentication artifacts
+.agent-browser/
+.auth/
+browser-profiles/
+storage-state*.json
+auth-state*.json
+*.har
+
+# Local caches, logs, and temporary files
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+dist/
+build/
+node_modules/
+.link-processing/
+.link-processing-state/
+config/local.toml
+config/*-local.toml
+config/runtime-manifest.json
+test-results/
+.cache/
+tmp/
+*.log
+*.tmp
+*.swp
+*~
+
+# Captured archives, inputs and private state belong to each installation
+/documents/
+/media/
+/inputs/
+/quarantine/
+/migration-state/
+/docs/related-documents.md
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
