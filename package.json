@@ -5,7 +5,7 @@
   "type": "module",
   "engines": { "node": "24.21.0" },
   "dependencies": {
-    "defuddle": "0.19.5",
+    "defuddle": "0.19.13",
     "linkedom": "0.18.13"
   },
   "overrides": {
