@@ -7,5 +7,10 @@
   "dependencies": {
     "defuddle": "0.19.5",
     "linkedom": "0.18.13"
+  },
+  "overrides": {
+    "htmlparser2": {
+      "domutils": "^4.1.0"
+    }
   }
 }
