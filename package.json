@@ -6,7 +6,7 @@
   "engines": { "node": "24.21.0" },
   "dependencies": {
     "defuddle": "0.19.5",
-    "linkedom": "0.18.13"
+    "linkedom": "0.18.15"
   },
   "overrides": {
     "htmlparser2": {
